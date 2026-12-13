@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useWorkoutsContext } from '../hooks/useWorkoutsContext';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+import { buildApiUrl } from '../utils/api';
 
 function formatWorkoutDate(dateString) {
   const date = new Date(dateString);
@@ -25,7 +24,7 @@ function WorkoutDetails({ workout }) {
     setIsDeleting(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/workouts/${workout._id}`, {
+      const response = await fetch(buildApiUrl(`/api/workouts/${workout._id}`), {
         method: 'DELETE',
       });
       const json = await response.json().catch(() => ({}));

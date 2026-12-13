@@ -3,9 +3,8 @@ import Navbar from './components/Navbar';
 import WorkoutDetails from './components/WorkoutDetails';
 import WorkoutForm from './components/WorkoutForm';
 import { useWorkoutsContext } from './hooks/useWorkoutsContext';
+import { buildApiUrl } from './utils/api';
 import './App.css';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
 function App() {
   const { workouts, isLoading, error, dispatch } = useWorkoutsContext();
@@ -17,7 +16,7 @@ function App() {
       dispatch({ type: 'SET_LOADING', payload: true });
 
       try {
-        const response = await fetch(`${API_BASE_URL}/api/workouts`, {
+        const response = await fetch(buildApiUrl('/api/workouts'), {
           signal: controller.signal,
         });
         const json = await response.json().catch(() => ({}));

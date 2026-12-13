@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useWorkoutsContext } from '../hooks/useWorkoutsContext';
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+import { buildApiUrl } from '../utils/api';
 
 function WorkoutForm() {
   const { dispatch } = useWorkoutsContext();
@@ -45,7 +44,7 @@ function WorkoutForm() {
     setEmptyFields([]);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/workouts`, {
+      const response = await fetch(buildApiUrl('/api/workouts'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
